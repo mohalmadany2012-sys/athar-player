@@ -40,7 +40,6 @@
       overflow-x: hidden;
     }
 
-    /* ============ وضع الشاشة الكبيرة (Full Player) ============ */
     .player-card {
       width: 100%;
       max-width: 860px;
@@ -52,13 +51,6 @@
       grid-template-columns: 320px 1fr;
       overflow: hidden;
       position: relative;
-      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    body.mini-mode .player-card {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.94) translateY(20px);
     }
 
     /* القسم الأيمن: الشعار */
@@ -74,7 +66,6 @@
       position: relative;
     }
 
-    /* الحل الجذري لإزالة الخلفية البيضاء من الشعار بدون مربع */
     .logo-img {
       width: 185px;
       height: 185px;
@@ -83,16 +74,6 @@
       display: block;
       margin-bottom: 14px;
       filter: contrast(1.04);
-    }
-
-    .brand-tag {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(39, 71, 49, 0.08);
-      padding: 5px 14px;
-      border-radius: 99px;
-      margin-bottom: 10px;
     }
 
     .brand-sub {
@@ -135,51 +116,18 @@
 
     /* القسم الأيسر: المشغل */
     .controls-panel {
-      padding: 38px 44px 40px;
+      padding: 40px 44px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
-
-    .mini-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 99px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .mini-toggle-btn:hover {
-      color: var(--accent);
-      border-color: #c6d3c8;
-      background: var(--accent-soft);
-    }
-
-    .demo-badge {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid #d4dfd6;
-      padding: 4px 10px;
-      border-radius: 99px;
-    }
-
     .track-header {
       margin-bottom: 26px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .surah-title {
@@ -195,6 +143,18 @@
       font-size: 16px;
       font-weight: 500;
       color: var(--text-muted);
+    }
+
+    .demo-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #d4dfd6;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+      margin-top: 8px;
     }
 
     /* شريط التقدم */
@@ -409,115 +369,6 @@
       vertical-align: middle;
     }
 
-    /* ============ الوضع المصغّر العائم (Floating Mini-Player) ============ */
-    .mini-player {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(130%);
-      width: calc(100% - 28px);
-      max-width: 480px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 12px 14px;
-      box-shadow: 0 18px 40px rgba(24, 33, 27, 0.16);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      z-index: 900;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow: hidden;
-    }
-    body.mini-mode .mini-player {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .mini-progress-line {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      height: 3px;
-      background: var(--accent);
-      width: 0%;
-      transition: width 0.2s linear;
-    }
-
-    .mini-logo-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: #eceee7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      padding: 4px;
-    }
-    .mini-logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-    }
-
-    .mini-info {
-      flex: 1;
-      min-width: 0;
-    }
-    .mini-title {
-      font-family: 'Amiri', serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.2;
-    }
-    .mini-reciter {
-      font-size: 12px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .mini-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .mini-play-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .mini-expand-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .mini-expand-btn:hover { background: var(--accent-soft); color: var(--accent); }
-
     /* نافذة الشرح */
     .modal-backdrop {
       position: fixed;
@@ -554,20 +405,24 @@
       .brand-panel { border-left: none; border-bottom: 1px solid var(--border); padding: 26px 20px 20px; }
       .logo-img { width: 130px; height: 130px; margin-bottom: 8px; }
       .brand-sub { display: none; }
-      .controls-panel { padding: 22px 20px 26px; }
-      .track-header { text-align: center; margin-bottom: 20px; }
+      .controls-panel { padding: 24px 20px 28px; }
+      .track-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 20px;
+        gap: 6px;
+      }
       .surah-title { font-size: 32px; }
       .volume-group { display: none; }
       .toolbar { justify-content: center; }
     }
   </style>
 </head>
-<body class="mini-mode">
-  <!-- الواجهة الكبيرة الكاملة -->
+<body>
   <main class="player-card" id="playerCard">
     <aside class="brand-panel">
       <img src="image_b01749.png" alt="شعار أثر" class="logo-img">
-      <div class="brand-tag">مشغل أثر</div>
       <p class="brand-sub">استمع إلى تلاوات القرآن الكريم بهدوء ووضوح</p>
       <div class="wave-bars" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span>
@@ -575,22 +430,12 @@
     </aside>
 
     <section class="controls-panel">
-      <div class="top-actions">
-        <button class="mini-toggle-btn" id="toMiniBtn" title="تصغير المشغل">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <polyline points="4 14 10 14 10 20"></polyline>
-            <polyline points="20 10 14 10 14 4"></polyline>
-            <line x1="14" y1="10" x2="21" y2="3"></line>
-            <line x1="3" y1="21" x2="10" y2="14"></line>
-          </svg>
-          <span>تصغير</span>
-        </button>
-        <span class="demo-badge" id="demoBadge" style="display: none;">صوت تجريبي</span>
-      </div>
-
       <header class="track-header">
-        <h1 class="surah-title" id="surahTitle">سورة الفاتحة</h1>
-        <p class="reciter-name" id="reciterName">الشيخ مشاري راشد العفاسي</p>
+        <div>
+          <h1 class="surah-title" id="surahTitle">سورة الفاتحة</h1>
+          <p class="reciter-name" id="reciterName">الشيخ مشاري راشد العفاسي</p>
+        </div>
+        <span class="demo-badge" id="demoBadge" style="display: none;">صوت تجريبي</span>
       </header>
 
       <audio id="audio" preload="metadata"></audio>
@@ -653,31 +498,6 @@
     </section>
   </main>
 
-  <!-- المشغل المصغّر العائم (يظهر أول ما يفتح الرابط) -->
-  <div class="mini-player" id="miniPlayer">
-    <div class="mini-logo-box">
-      <img src="image_b01749.png" alt="أثر">
-    </div>
-    <div class="mini-info">
-      <div class="mini-title" id="miniTitle">سورة الفاتحة</div>
-      <div class="mini-reciter" id="miniReciter">الشيخ مشاري راشد العفاسي</div>
-    </div>
-    <div class="mini-controls">
-      <button class="mini-play-btn" id="miniPlayBtn" title="تشغيل / إيقاف">
-        <svg id="miniPlayIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-      <button class="mini-expand-btn" id="expandBtn" title="فتح الشاشة الكبيرة">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <polyline points="15 3 21 3 21 9"></polyline>
-          <polyline points="9 21 3 21 3 15"></polyline>
-          <line x1="21" y1="3" x2="14" y2="10"></line>
-          <line x1="3" y1="21" x2="10" y2="14"></line>
-        </svg>
-      </button>
-    </div>
-    <div class="mini-progress-line" id="miniProgressLine"></div>
-  </div>
-
   <!-- نافذة مساعدة التحميل -->
   <div class="modal-backdrop" id="infoModal">
     <div class="modal-box">
@@ -709,8 +529,6 @@
 
     document.getElementById('surahTitle').textContent = `سورة ${surah}`;
     document.getElementById('reciterName').textContent = `الشيخ ${reciter}`;
-    document.getElementById('miniTitle').textContent = `سورة ${surah}`;
-    document.getElementById('miniReciter').textContent = `الشيخ ${reciter}`;
     document.title = `سورة ${surah} - ${reciter} | مشغل أثر`;
 
     if (!hasUrlParam) {
@@ -719,11 +537,8 @@
 
     const audio = document.getElementById('audio');
     const playBtn = document.getElementById('playBtn');
-    const miniPlayBtn = document.getElementById('miniPlayBtn');
     const playIcon = document.getElementById('playIcon');
-    const miniPlayIcon = document.getElementById('miniPlayIcon');
     const seekBar = document.getElementById('seekBar');
-    const miniProgressLine = document.getElementById('miniProgressLine');
     const currentTimeEl = document.getElementById('currentTime');
     const durationEl = document.getElementById('duration');
     const downloadBtn = document.getElementById('downloadBtn');
@@ -739,7 +554,7 @@
     downloadBtn.href = audioUrl;
     downloadBtn.setAttribute('download', `سورة_${surah}_${reciter}.mp3`);
 
-    // إعداد إشعار شاشة القفل وشريط التطبيقات (Media Session API)
+    // إشعار شاشة القفل وشريط الإشعارات
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: `سورة ${surah}`,
@@ -752,14 +567,6 @@
       navigator.mediaSession.setActionHandler('seekbackward', () => audio.currentTime = Math.max(0, audio.currentTime - 10));
       navigator.mediaSession.setActionHandler('seekforward', () => audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10));
     }
-
-    // التبديل بين المشغل المصغر والكبير
-    document.getElementById('expandBtn').addEventListener('click', () => {
-      document.body.classList.remove('mini-mode');
-    });
-    document.getElementById('toMiniBtn').addEventListener('click', () => {
-      document.body.classList.add('mini-mode');
-    });
 
     function fmt(sec) {
       if (!isFinite(sec)) return '00:00';
@@ -779,22 +586,18 @@
     }
 
     playBtn.addEventListener('click', togglePlay);
-    miniPlayBtn.addEventListener('click', togglePlay);
 
     audio.addEventListener('play', () => {
       playIcon.innerHTML = iconPause;
-      miniPlayIcon.innerHTML = iconPause;
       document.body.classList.add('is-playing');
       statusEl.textContent = '';
     });
     audio.addEventListener('pause', () => {
       playIcon.innerHTML = iconPlay;
-      miniPlayIcon.innerHTML = iconPlay;
       document.body.classList.remove('is-playing');
     });
     audio.addEventListener('ended', () => {
       playIcon.innerHTML = iconPlay;
-      miniPlayIcon.innerHTML = iconPlay;
       document.body.classList.remove('is-playing');
     });
     audio.addEventListener('loadedmetadata', () => {
@@ -805,7 +608,6 @@
       const pct = (audio.currentTime / audio.duration) * 100;
       seekBar.value = pct;
       seekBar.style.backgroundSize = `${pct}% 100%`;
-      miniProgressLine.style.width = `${pct}%`;
       currentTimeEl.textContent = fmt(audio.currentTime);
     });
     seekBar.addEventListener('input', () => {
