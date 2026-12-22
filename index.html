@@ -309,10 +309,14 @@
     .vol-btn:hover { color: var(--text-main); }
     .vol-slider {
       -webkit-appearance: none;
+      appearance: none;
       width: 72px;
       height: 4px;
       border-radius: 99px;
       background: #cfd3c7;
+      background-image: linear-gradient(var(--accent), var(--accent));
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
       outline: none;
       cursor: pointer;
     }
@@ -636,10 +640,14 @@
     volBar.addEventListener('input', () => {
       audio.volume = volBar.value;
       audio.muted = audio.volume == 0;
+      volBar.style.backgroundSize = `${volBar.value * 100}% 100%`;
     });
+
     muteBtn.addEventListener('click', () => {
       audio.muted = !audio.muted;
-      volBar.value = audio.muted ? 0 : (audio.volume || 1);
+      const newVol = audio.muted ? 0 : (audio.volume || 1);
+      volBar.value = newVol;
+      volBar.style.backgroundSize = `${newVol * 100}% 100%`;
     });
 
     document.addEventListener('keydown', (e) => {
