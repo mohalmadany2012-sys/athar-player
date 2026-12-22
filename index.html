@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مشغل أثر للقرآن الكريم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1f1a;
+      --card: #122c25;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f3f7f5;
+      --muted: #9cb5ad;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #183d33 0%, var(--bg) 65%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .player-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .surah-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .reciter-name {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+      height: 6px;
+    }
+    .times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+      direction: ltr;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 22px 0;
+    }
+    .btn-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-circle:hover { background: rgba(255,255,255,0.14); }
+    .btn-play {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #e5c358, #b8911f);
+      color: #0b1f1a;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+      transition: transform 0.15s;
+    }
+    .btn-play:active { transform: scale(0.95); }
+    .speed-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .speed-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--gold);
+      color: #0b1f1a;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .download-btn:hover { filter: brightness(1.08); }
+    .status {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+      min-height: 18px;
+    }
+    .footer {
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="player-card">
+    <div class="brand">🌿 بوت أثر | مشغل القرآن الكريم</div>
+    <h1 class="surah-title" id="surahTitle">سورة القرآن الكريم</h1>
+    <p class="reciter-name" id="reciterName">جاري التجهيز...</p>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <div class="progress-wrap">
+      <input type="range" id="seekBar" value="0" min="0" max="100" step="0.1" />
+      <div class="times">
+        <span id="currentTime">00:00</span>
+        <span id="duration">00:00</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-circle" id="back10" title="رجوع 10 ثواني">-10ث</button>
+      <button class="btn-play" id="playBtn" title="تشغيل / إيقاف">▶</button>
+      <button class="btn-circle" id="fwd10" title="تقديم 10 ثواني">+10ث</button>
+    </div>
+
+    <div class="speed-row">
+      <button class="speed-btn" data-speed="0.75">0.75x</button>
+      <button class="speed-btn active" data-speed="1">1x</button>
+      <button class="speed-btn" data-speed="1.25">1.25x</button>
+      <button class="speed-btn" data-speed="1.5">1.5x</button>
+    </div>
+
+    <a id="downloadBtn" class="download-btn" href="#" download>
+      ⬇️ تحميل السورة (MP3)
+    </a>
+    <div class="status" id="status"></div>
+    <div class="footer">تم التشغيل عبر مشغل أثر الصوتي</div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const audioUrl = params.get('url') || '';
+    const surah = params.get('surah') || 'تلاوة مباركة';
+    const reciter = params.get('reciter') || 'القارئ';
+
+    document.getElementById('surahTitle').textContent = `سورة ${surah}`;
+    document.getElementById('reciterName').textContent = `الشيخ ${reciter}`;
+    document.title = `سورة ${surah} - ${reciter} | مشغل أثر`;
+
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const seekBar = document.getElementById('seekBar');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const statusEl = document.getElementById('status');
+
+    if (audioUrl) {
+      audio.src = audioUrl;
+      downloadBtn.href = audioUrl;
+      downloadBtn.setAttribute('download', `سورة_${surah}_${reciter}.mp3`);
+    } else {
+      statusEl.textContent = 'لم يتم تمرير رابط صوتي صحيح.';
+      downloadBtn.style.display = 'none';
+    }
+
+    function fmt(sec) {
+      if (!isFinite(sec)) return '00:00';
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = Math.floor(sec % 60);
+      if (h > 0) return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (!audioUrl) return;
+      if (audio.paused) {
+        audio.play().catch(() => statusEl.textContent = 'اضغط مرة أخرى لتشغيل الصوت.');
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener('play', () => { playBtn.textContent = '⏸'; statusEl.textContent = ''; });
+    audio.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+    audio.addEventListener('loadedmetadata', () => {
+      durationEl.textContent = fmt(audio.duration);
+    });
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      seekBar.value = (audio.currentTime / audio.duration) * 100;
+      currentTimeEl.textContent = fmt(audio.currentTime);
+    });
+    seekBar.addEventListener('input', () => {
+      if (!audio.duration) return;
+      audio.currentTime = (seekBar.value / 100) * audio.duration;
+    });
+
+    document.getElementById('back10').addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 10);
+    });
+    document.getElementById('fwd10').addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10);
+    });
+
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        audio.playbackRate = Number(btn.dataset.speed);
+      });
+    });
+
+    downloadBtn.addEventListener('click', async (e) => {
+      if (!audioUrl) return;
+      e.preventDefault();
+      statusEl.textContent = 'جاري تجهيز التحميل المباشر...';
+      try {
+        const res = await fetch(audioUrl);
+        if (!res.ok) throw new Error();
+        const blob = await res.blob();
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `سورة_${surah}_${reciter}.mp3`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(link.href);
+        statusEl.textContent = '✅ تم بدء التحميل على جهازك.';
+      } catch {
+        // لو السيرفر منع التحميل المباشر، يفتح الرابط الأصلي فوراً
+        window.open(audioUrl, '_blank');
+        statusEl.textContent = 'تم فتح ملف الصوت للتحميل.';
+      }
+    });
+  </script>
+</body>
+</html>
