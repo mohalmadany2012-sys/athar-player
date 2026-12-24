@@ -524,15 +524,16 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const hasUrlParam = Boolean(params.get('url'));
+    const shortPath = params.get('p');
+    const hasUrlParam = Boolean(shortPath || params.get('url'));
 
     const DEMO_URL = 'https://server8.mp3quran.net/afs/001.mp3';
-    const audioUrl = params.get('url') || DEMO_URL;
-    const surah = params.get('surah') || 'الفاتحة';
-    const reciter = params.get('reciter') || 'مشاري راشد العفاسي';
+    const audioUrl = shortPath ? `https://${shortPath}.mp3` : (params.get('url') || DEMO_URL);
+    const surah = params.get('surah') || params.get('s') || 'تلاوة مباركة';
+    const reciter = params.get('reciter') || params.get('r') || 'مشغل أثر';
 
-    document.getElementById('surahTitle').textContent = `سورة ${surah}`;
-    document.getElementById('reciterName').textContent = `الشيخ ${reciter}`;
+    document.getElementById('surahTitle').textContent = (params.get('surah') || params.get('s')) ? `سورة ${surah}` : surah;
+    document.getElementById('reciterName').textContent = (params.get('reciter') || params.get('r')) ? `الشيخ ${reciter}` : reciter;
     document.title = `سورة ${surah} - ${reciter} | مشغل أثر`;
 
     if (!hasUrlParam) {
