@@ -421,6 +421,78 @@
       .volume-group { display: none; }
       .toolbar { justify-content: center; }
     }
+
+    /* شاشة انقطاع الإنترنت الاحترافية */
+    .offline-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(243, 244, 239, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .offline-overlay.show { display: flex; }
+    .offline-card {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px -15px rgba(24, 33, 27, 0.16);
+    }
+    .offline-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #f5efe6;
+      color: #8a5a19;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 28px;
+    }
+    .offline-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    .offline-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .offline-tip {
+      background: var(--accent-soft);
+      border: 1px solid #d4dfd6;
+      color: var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .offline-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .offline-btn:hover { background: var(--accent-hover); }
   </style>
 </head>
 <body>
@@ -522,6 +594,19 @@
     </div>
   </div>
 
+
+  <!-- شاشة انقطاع الإنترنت -->
+  <div class="offline-overlay" id="offlineOverlay">
+    <div class="offline-card">
+      <div class="offline-icon">📡</div>
+      <div class="offline-title">لا يوجد اتصال بالإنترنت</div>
+      <p class="offline-desc">تعذر تشغيل السورة حالياً بسبب انقطاع الاتصال بالشبكة.</p>
+      <div class="offline-tip">
+        💡 نصيحة: عند عودة الإنترنت، اضغط على <b>"تحميل السورة (MP3)"</b> للاحتفاظ بها على جهازك والاستماع إليها في أي وقت بدون نت.
+      </div>
+      <button type="button" class="offline-btn" id="retryNetBtn">إعادة المحاولة</button>
+    </div>
+  </div>
   <script>
     const params = new URLSearchParams(window.location.search);
     const shortPath = params.get('p');
@@ -715,6 +800,44 @@
     document.getElementById('infoModal').addEventListener('click', (e) => {
       if (e.target.id === 'infoModal') e.target.classList.remove('open');
     });
+
+    // === نظام مراقبة الإنترنت وعرض شاشة عدم الاتصال ===
+    const offlineOverlay = document.getElementById('offlineOverlay');
+    const retryNetBtn = document.getElementById('retryNetBtn');
+
+    function updateNetworkUI() {
+      if (!navigator.onLine) {
+        offlineOverlay.classList.add('show');
+        statusEl.textContent = 'لا يوجد اتصال بالإنترنت — يرجى التحقق من الشبكة.';
+      } else {
+        offlineOverlay.classList.remove('show');
+        if (statusEl.textContent.includes('لا يوجد اتصال')) statusEl.textContent = '';
+      }
+    }
+
+    window.addEventListener('offline', updateNetworkUI);
+    window.addEventListener('online', () => {
+      updateNetworkUI();
+      if (audio.paused && audio.currentTime === 0) audio.load();
+    });
+
+    retryNetBtn.addEventListener('click', () => {
+      updateNetworkUI();
+      if (navigator.onLine) {
+        audio.load();
+        audio.play().catch(() => {});
+      }
+    });
+
+    audio.addEventListener('error', () => {
+      if (!navigator.onLine) {
+        offlineOverlay.classList.add('show');
+      } else {
+        statusEl.textContent = 'تعذر تحميل الصوت الآن — جرب إعادة المحاولة أو اضغط تحميل السورة.';
+      }
+    });
+
+    updateNetworkUI();
   </script>
 </body>
 </html>
